@@ -315,6 +315,14 @@
     .chart-container {background:white;border:1px solid #d9dfd5;border-radius:12px;padding:14px;margin:15px 0;overflow-x:auto}
     #session-history table {width:100%;border-collapse:collapse;background:white}
     #session-history th,#session-history td {padding:9px;border-bottom:1px solid #ddd;text-align:left}
+    .ai-strategy-picker { max-width:480px; margin:24px auto 0; padding:16px; background:white; border:1px solid #d9dfd5; border-radius:14px; text-align:left; }
+    .ai-strategy-picker label { display:block; font-weight:700; }
+    #ai-strategy { display:block; width:100%; margin-top:8px; padding:10px; font:inherit; color:var(--ink); background:white; border:1px solid #aab9a5; border-radius:8px; }
+    #ai-strategy:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .ai-strategy-picker p { margin:8px 0 12px; font-size:14px; line-height:1.6; color:#59675f; }
+    #ai-strategy-panel { max-width:none; margin:20px 0; background:#f5f8f1; }
+    #ai-strategy-panel h2 { margin:0 0 8px; font-size:22px; }
+    #ai-strategy-description { min-height:44px; }
   </style>
 </head>
 
@@ -357,10 +365,7 @@
 
         <button id="ai-button" class="mode-card" type="button">
           <strong>Versus AI</strong>
-          <span>
-            Take turns against the computer.
-            Highest cumulative score wins.
-          </span>
+          <span>Challenge a computer opponent. Choose from four AI strategies in the introduction.</span>
         </button>
 
         <button id="target-button" class="mode-card" type="button">
@@ -391,6 +396,19 @@
       <h1 id="tutorial-title" tabindex="-1"></h1>
       <div id="tutorial-content"></div>
       <p id="tutorial-example-status" role="status" aria-live="polite"></p>
+      <section id="ai-strategy-panel" class="ai-strategy-picker" hidden aria-labelledby="ai-strategy-heading">
+        <h2 id="ai-strategy-heading">Choose your AI opponent</h2>
+        <p>In Versus AI, you and the computer take turns matching numbers on the same board. Your opponent's strategy determines how it chooses its moves.</p>
+        <label for="ai-strategy">Opponent strategy</label>
+        <select id="ai-strategy" aria-describedby="ai-strategy-description">
+          <option value="greedy">Greedy — Immediate rewards</option>
+          <option value="minimax">Minimax — Strategic lookahead</option>
+          <option value="mcts">Monte Carlo Tree Search — Simulations</option>
+          <option value="mctsReuse">MCTS with Tree Reuse — Retained search</option>
+        </select>
+        <p id="ai-strategy-description" aria-live="polite">Greedy chooses the match that earns the most points right now, without planning for your response.</p>
+        <p>You can choose any strategy before starting. The matching rules and scoring stay the same.</p>
+      </section>
       <div class="controls">
         <button id="tutorial-back" type="button">Back</button>
         <button id="tutorial-next" type="button">Continue</button>
@@ -548,11 +566,48 @@
   </main>
 
   <script src="profiles.js"></script>
+
+  <script src="engine/gameState.js"></script>
+
+  <script src="agents/greedy.js"></script>
+  <script src="agents/minimax.js"></script>
+  <script src="agents/mcts.js"></script>
+  <script src="agents/mctsReuse.js"></script>
+  <script src="agents/controller.js"></script>
+
   <script src="game.js"></script>
   <script src="ai.js"></script>
   <script src="target.js"></script>
   <script src="onboarding.js"></script>
   <script src="persistence.js"></script>
   <script src="profile-ui.js"></script>
+  <script>
+    (() => {
+      const panel = document.getElementById("ai-strategy-panel");
+      const select = document.getElementById("ai-strategy");
+      const description = document.getElementById("ai-strategy-description");
+      const explanations = {
+        greedy: "Greedy chooses the match that earns the most points right now, without planning for your response.",
+        minimax: "Minimax looks ahead at possible moves and your responses. Alpha-beta pruning skips branches that cannot improve its decision.",
+        mcts: "Monte Carlo Tree Search explores possible future games through repeated simulations and chooses a promising move.",
+        mctsReuse: "MCTS with Tree Reuse uses the same simulation-based search, but keeps relevant information from previous turns when possible."
+      };
+      function updateOpponent() {
+        description.textContent = explanations[select.value];
+        AIController.setStrategy(select.value);
+      }
+      // Capture the mode choice before the existing game handlers open the tutorial.
+      document.getElementById("ai-button").addEventListener("click", () => {
+        panel.hidden = false;
+        updateOpponent();
+      }, true);
+      for (const id of ["solo-button", "target-button", "help-tutorial"]) {
+        document.getElementById(id).addEventListener("click", () => {
+          panel.hidden = true;
+        }, true);
+      }
+      select.addEventListener("change", updateOpponent);
+    })();
+  </script>
 </body>
 </html>

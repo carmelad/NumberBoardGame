@@ -195,6 +195,7 @@ function startNewGame() {
   if (mode === null) return;
 
   cancelPendingActions();
+  AIController.reset();
   if (typeof finishTrackedSession === "function" && !(typeof restoringSavedGame !== "undefined" && restoringSavedGame)) finishTrackedSession("abandoned");
   score = 0;
   aiScore = 0;
@@ -212,10 +213,12 @@ function startNewGame() {
       : "Select two numbers to make a match."
   );
   renderBoard();
+
 }
 
 function backToMenu() {
   cancelPendingActions();
+  AIController.reset();
   if (typeof saveGameProgress === "function") saveGameProgress();
   mode = null;
   activeConnection = null;
@@ -313,6 +316,11 @@ function applyMatch(first, second, path) {
   );
 
   checkBoardState();
+  if (mode === "ai") {
+  AIController.observeState(
+    getAISimulationState()
+  );
+}
 }
 
 function animateMatch(first, second) {
@@ -335,33 +343,83 @@ function animateMatch(first, second) {
   }, MATCH_DELAY);
 }
 
+function getAISimulationState() {
+
+  return GameEngine.createState({
+    board,
+    score,
+    aiScore,
+    additionsLeft,
+    currentPlayer,
+    level,
+    gameOver
+  });
+
+}
+
 function scheduleAITurn() {
+
   if (
-    mode !== "ai" || currentPlayer !== "ai" ||
-    gameOver || animating || pendingAI !== null
+    mode !== "ai" ||
+    currentPlayer !== "ai" ||
+    gameOver ||
+    animating ||
+    pendingAI !== null
   ) return;
 
-  if (findLegalMatch() === null) return;
+  if (findLegalMatch() === null) {
 
-  setMessage("AI is choosing a move…");
+    checkBoardState();
+
+    if (!gameOver) {
+      setMessage(
+        "No valid moves remain. Use Add Numbers to continue."
+      );
+    }
+
+    return;
+  }
+
+  setMessage(
+    `${AIController.getStrategyName()} is choosing a move…`
+  );
 
   pendingAI = setTimeout(() => {
+
     pendingAI = null;
 
     if (
-      mode !== "ai" || currentPlayer !== "ai" ||
-      gameOver || animating
+      mode !== "ai" ||
+      currentPlayer !== "ai" ||
+      gameOver ||
+      animating
     ) return;
 
-    const move = chooseGreedyMove();
+    const state = getAISimulationState();
 
-    if (move !== null) {
+    const move = AIController.chooseMove(state);
+
+    if (
+      move !== null &&
+      move.type === "match" &&
+      isValidMatch(move.first, move.second)
+    ) {
+
       animateMatch(move.first, move.second);
+
     } else {
+
       checkBoardState();
       renderBoard();
+
+      console.warn(
+        "AI did not return a valid matching action.",
+        move
+      );
     }
+
   }, 600);
+
 }
 
 function handleCellClick(row, col) {
@@ -470,6 +528,11 @@ function addNumbers() {
 
   setMessage("Numbers added. Look for new moves.");
   checkBoardState();
+  if (mode === "ai") {
+  AIController.observeState(
+    getAISimulationState()
+  );
+}
   renderBoard();
   scheduleAITurn();
 }
