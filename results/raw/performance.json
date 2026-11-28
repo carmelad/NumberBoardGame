@@ -1,0 +1,482 @@
+[
+  {
+    "operation": "Legal move generation",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 42,
+    "elapsedMs": 0.21645800000000293,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 42,
+    "elapsedMs": 0.09529099999999957,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 42,
+    "elapsedMs": 3.426416999999997,
+    "nodesExpanded": 28,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 42,
+    "elapsedMs": 7.022165999999999,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 0
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 43,
+    "elapsedMs": 0.01999999999999602,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 43,
+    "elapsedMs": 0.026374999999994486,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 43,
+    "elapsedMs": 0.7733749999999944,
+    "nodesExpanded": 22,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 43,
+    "elapsedMs": 3.4849159999999983,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 0
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 44,
+    "elapsedMs": 0.006833999999997786,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 44,
+    "elapsedMs": 0.012291999999995085,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 44,
+    "elapsedMs": 0.6006670000000014,
+    "nodesExpanded": 32,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 2,
+    "initialNumbers": 20,
+    "seed": 44,
+    "elapsedMs": 3.305125000000004,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 0
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 42,
+    "elapsedMs": 0.017165999999996018,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 42,
+    "elapsedMs": 0.016958999999999946,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 42,
+    "elapsedMs": 4.269708999999999,
+    "nodesExpanded": 88,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 42,
+    "elapsedMs": 10.081499999999998,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 3
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 43,
+    "elapsedMs": 0.02454200000000384,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 43,
+    "elapsedMs": 0.02445799999999565,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 43,
+    "elapsedMs": 4.387292000000002,
+    "nodesExpanded": 88,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 43,
+    "elapsedMs": 13.687749999999994,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 10
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 44,
+    "elapsedMs": 0.021917000000001963,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 44,
+    "elapsedMs": 0.022917000000006738,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 44,
+    "elapsedMs": 3.0865419999999943,
+    "nodesExpanded": 71,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 4,
+    "initialNumbers": 40,
+    "seed": 44,
+    "elapsedMs": 12.102000000000004,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 11
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 42,
+    "elapsedMs": 0.06433400000000233,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 42,
+    "elapsedMs": 0.06674999999999898,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 42,
+    "elapsedMs": 32.341499999999996,
+    "nodesExpanded": 172,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 42,
+    "elapsedMs": 58.861625000000004,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 20
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 43,
+    "elapsedMs": 0.06925000000001091,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 43,
+    "elapsedMs": 0.06299999999998818,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 43,
+    "elapsedMs": 28.303124999999994,
+    "nodesExpanded": 157,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 43,
+    "elapsedMs": 54.87483399999999,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 20
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 44,
+    "elapsedMs": 0.063083000000006,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 44,
+    "elapsedMs": 0.06700000000000728,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 44,
+    "elapsedMs": 27.706542000000013,
+    "nodesExpanded": 158,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 8,
+    "initialNumbers": 80,
+    "seed": 44,
+    "elapsedMs": 55.72383400000001,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 20
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 42,
+    "elapsedMs": 0.10449999999997317,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 42,
+    "elapsedMs": 0.09100000000000819,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 42,
+    "elapsedMs": 64.38408400000003,
+    "nodesExpanded": 223,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 42,
+    "elapsedMs": 105.037959,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 20
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 43,
+    "elapsedMs": 0.15733299999999417,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 43,
+    "elapsedMs": 0.09712500000000546,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 43,
+    "elapsedMs": 54.90837499999998,
+    "nodesExpanded": 199,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 43,
+    "elapsedMs": 98.46583299999998,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 20
+  },
+  {
+    "operation": "Legal move generation",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 44,
+    "elapsedMs": 0.09591699999998582,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Greedy",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 44,
+    "elapsedMs": 0.09320900000000165,
+    "nodesExpanded": null,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "Minimax depth 2",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 44,
+    "elapsedMs": 55.95729199999994,
+    "nodesExpanded": 203,
+    "simulations": null,
+    "truncatedRollouts": null
+  },
+  {
+    "operation": "MCTS 20 simulations",
+    "rows": 10,
+    "initialNumbers": 100,
+    "seed": 44,
+    "elapsedMs": 101.32179100000008,
+    "nodesExpanded": null,
+    "simulations": 20,
+    "truncatedRollouts": 20
+  }
+]
