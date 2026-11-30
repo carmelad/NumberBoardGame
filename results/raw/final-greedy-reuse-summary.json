@@ -1,0 +1,31 @@
+{
+  "experiment": "final-greedy-reuse",
+  "trials": 100,
+  "rows": 8,
+  "iterations": 100,
+  "depth": 2,
+  "maxRolloutSteps": 100,
+  "startSeed": 2000,
+  "maxActions": 2000,
+  "agentA": {
+    "wins": 22,
+    "losses": 178,
+    "draws": 0
+  },
+  "agentB": {
+    "wins": 178,
+    "losses": 22,
+    "draws": 0
+  },
+  "plannedGames": 200,
+  "nodeVersion": "v24.14.1",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "cpu": "Apple M2",
+  "gitCommit": "20ca0ffac3f5be208aa191a44cf4e76dabf3f019",
+  "startedAt": "2026-11-28T10:04:10.811Z",
+  "stoppingCondition": "single-level",
+  "completed": 200,
+  "incomplete": 0,
+  "elapsedSeconds": 417.30750837500005
+}

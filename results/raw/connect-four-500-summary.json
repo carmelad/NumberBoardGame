@@ -1,0 +1,28 @@
+{
+  "name": "connect-four-500",
+  "trials": 100,
+  "iterations": 500,
+  "seed": 3000,
+  "exploration": 1.4142135623730951,
+  "maxRolloutSteps": 100,
+  "game": "Connect Four",
+  "plannedGames": 200,
+  "nodeVersion": "v24.14.1",
+  "cpu": "Apple M2",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "gitCommit": "b02623a37b1af49b62569e4188e112f1851d6677",
+  "startedAt": "2026-11-29T23:12:09.143Z",
+  "mcts": {
+    "wins": 97,
+    "losses": 94,
+    "draws": 9
+  },
+  "mctsReuse": {
+    "wins": 94,
+    "losses": 97,
+    "draws": 9
+  },
+  "completed": 200,
+  "elapsedSeconds": 9.525916500000001
+}

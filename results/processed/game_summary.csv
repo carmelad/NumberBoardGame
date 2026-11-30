@@ -1,0 +1,19 @@
+experiment,game,budget,agent,pairs,games,wins,losses,draws,win_rate,win_ci_low,win_ci_high,win_advantage,advantage_ci_low,advantage_ci_high,mean_score_difference,mean_game_runtime_ms
+connect-four-100,Connect Four,100,mcts,100,200,91,101,8,0.455,0.385,0.52,-0.05,-0.185,0.08,,9.348996885000002
+connect-four-100,Connect Four,100,mctsReuse,100,200,101,91,8,0.505,0.44,0.575,0.05,-0.08,0.185,,9.348996885000002
+connect-four-1000,Connect Four,1000,mcts,100,200,87,101,12,0.435,0.365,0.505,-0.07,-0.21,0.07,,95.862307665
+connect-four-1000,Connect Four,1000,mctsReuse,100,200,101,87,12,0.505,0.435,0.575,0.07,-0.07,0.21,,95.862307665
+connect-four-500,Connect Four,500,mcts,100,200,97,94,9,0.485,0.415,0.55,0.015,-0.12,0.145,,47.32258001000001
+connect-four-500,Connect Four,500,mctsReuse,100,200,94,97,9,0.47,0.405,0.54,-0.015,-0.145,0.12,,47.32258001000001
+final-greedy-mcts,Number Board Game,100,greedy,100,200,24,176,0,0.12,0.075,0.1701249999999982,-0.76,-0.85,-0.6597500000000037,-67.44,2087.9374954049977
+final-greedy-mcts,Number Board Game,100,mcts,100,200,176,24,0,0.88,0.829875,0.925,0.76,0.6597500000000003,0.85,67.44,2087.9374954049977
+final-greedy-minimax,Number Board Game,100,greedy,100,200,45,154,1,0.225,0.17,0.285,-0.545,-0.655,-0.43,-57.9,172.15711400499995
+final-greedy-minimax,Number Board Game,100,minimax,100,200,154,45,1,0.77,0.71,0.825,0.545,0.43,0.655,57.9,172.15711400499995
+final-greedy-reuse,Number Board Game,100,greedy,100,200,22,178,0,0.11,0.07,0.155,-0.78,-0.86,-0.69,-74.25,2086.146700014999
+final-greedy-reuse,Number Board Game,100,mctsReuse,100,200,178,22,0,0.89,0.845,0.93,0.78,0.69,0.86,74.25,2086.146700014999
+final-reuse-100,Number Board Game,100,mcts,100,200,83,115,2,0.415,0.35,0.485,-0.16,-0.295,-0.025,-19.4,5333.3610316600025
+final-reuse-100,Number Board Game,100,mctsReuse,100,200,115,83,2,0.575,0.51,0.64,0.16,0.025,0.295,19.4,5333.3610316600025
+final-reuse-1000,Number Board Game,1000,mcts,100,200,86,112,2,0.43,0.36,0.5,-0.13,-0.27,0.01,-4.95,52340.66674229998
+final-reuse-1000,Number Board Game,1000,mctsReuse,100,200,112,86,2,0.56,0.49,0.63,0.13,-0.01,0.27,4.95,52340.66674229998
+final-reuse-500,Number Board Game,500,mcts,100,200,79,117,4,0.395,0.325,0.465,-0.19,-0.325,-0.055,-3.575,24528.401440619993
+final-reuse-500,Number Board Game,500,mctsReuse,100,200,117,79,4,0.585,0.515,0.65,0.19,0.055,0.325,3.575,24528.401440619993
