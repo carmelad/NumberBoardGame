@@ -1,0 +1,238 @@
+/* Additive styling: preserve the original green/cream application theme. */
+
+/* Shared panels and visibility */
+.nbg-ux-panel {
+  padding: 14px 16px;
+  border: 1px solid #d9dfd5;
+  background: #fff;
+  border-radius: 12px;
+  margin: 14px 0;
+  text-align: left;
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.nbg-ux-panel h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.nbg-ux-panel p {
+  margin: 6px 0 12px;
+}
+
+.nbg-ux-panel summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.nbg-ux-panel[hidden],
+.nbg-ux-panel [hidden],
+.nbg-last-moves[hidden],
+.nbg-last-moves [hidden],
+.nbg-legend[hidden],
+.nbg-legend [hidden] {
+  display: none !important;
+}
+
+/* Color selection and preview */
+.nbg-color-group {
+  margin: 12px 0;
+}
+
+.nbg-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.nbg-swatches button {
+  border: 2px solid transparent !important;
+  border-radius: 9px !important;
+  background: var(--swatch) !important;
+  color: white !important;
+  font-size: 12px;
+  padding: 7px 10px !important;
+}
+
+.nbg-swatches button[aria-pressed=true] {
+  outline: 2px solid var(--swatch);
+  outline-offset: 2px;
+}
+
+.nbg-swatches button[aria-pressed=true]::before {
+  content: '✓ ';
+}
+
+.nbg-color-preview {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.nbg-color-preview span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #f0f3ee;
+  border: 1px solid #d9dfd5;
+  font-size: 18px;
+}
+
+.nbg-color-preview.nbg-solo .nbg-ai {
+  display: none;
+}
+
+/* Player ownership and matched-cell appearance */
+.nbg-human {
+  --owner: var(--nbg-human);
+  --owner-soft: var(--nbg-human-soft);
+  --owner-recent: var(--nbg-human-recent);
+}
+
+.nbg-ai {
+  --owner: var(--nbg-ai);
+  --owner-soft: var(--nbg-ai-soft);
+  --owner-recent: var(--nbg-ai-recent);
+}
+
+#board .cell.removed.nbg-human,
+#board .cell.removed.nbg-ai,
+.nbg-color-preview .nbg-human,
+.nbg-color-preview .nbg-ai,
+.nbg-practice-cell.nbg-human {
+  background: var(--owner-soft) !important;
+  color: var(--owner) !important;
+  border-color: transparent !important;
+  opacity: 0.55 !important;
+  font-weight: 400;
+  filter: saturate(0.85);
+}
+
+#board .cell.removed.nbg-recent,
+.nbg-color-preview .nbg-recent,
+.nbg-practice-cell.nbg-recent {
+  background: var(--owner-recent) !important;
+  border-color: var(--owner) !important;
+  font-weight: 700;
+  opacity: 1 !important;
+  filter: none;
+}
+
+#board .cell.selected {
+  border-color: var(--nbg-human) !important;
+  background: var(--nbg-human-soft) !important;
+}
+
+/* Latest moves and board legend */
+.nbg-last-moves {
+  display: flex;
+  gap: 10px;
+  margin: 10px auto;
+  max-width: 600px;
+  text-align: left;
+}
+
+.nbg-move {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--owner-soft);
+  border-left: 4px solid var(--owner);
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.nbg-move strong {
+  color: var(--owner);
+}
+
+.nbg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+.nbg-legend span {
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.nbg-legend .nbg-human,
+.nbg-legend .nbg-ai {
+  background: var(--owner-soft);
+  color: var(--owner);
+}
+
+/* Interactive practice examples */
+.nbg-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(10,minmax(0,1fr));
+  gap: 4px;
+  margin: 12px 0;
+}
+
+.nbg-practice-grid button {
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0 !important;
+  border-radius: 5px !important;
+  font-size: clamp(12px,3vw,20px);
+  border: 1px solid #d9dfd5 !important;
+  background: #f5f8f1 !important;
+}
+
+.nbg-practice-grid .nbg-practice-empty {
+  opacity: .35;
+}
+
+.nbg-practice-grid .nbg-practice-selected {
+  background: var(--nbg-human-soft) !important;
+  border: 2px solid var(--nbg-human) !important;
+}
+
+.nbg-practice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nbg-practice-status {
+  min-height: 24px;
+  color: var(--nbg-human);
+  font-weight: 600;
+}
+
+.nbg-practice-controls button {
+  padding: 6px 9px;
+  border: 1px solid #d9dfd5;
+  border-radius: 6px;
+  background: white;
+}
+
+.nbg-practice-controls button:disabled {
+  opacity: .45;
+}
+
+@media (max-width:420px) {
+  .nbg-last-moves {
+    flex-direction: column;
+  }
+
+  .nbg-ux-panel {
+    padding: 10px;
+  }
+
+  .nbg-practice-grid {
+    gap: 2px;
+  }
+}

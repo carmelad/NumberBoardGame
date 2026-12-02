@@ -84,7 +84,8 @@ Equal new-simulation budgets do not imply equal cumulative information, memory u
 
 ```mermaid
 flowchart TD
-    UI[Number Board Game browser UI] --> CTRL[AI controller]
+    UX[Browser UX extension] --> UI[Number Board Game browser UI]
+    UI --> CTRL[AI controller]
     CTRL --> AG[Number Board Game agents]
     AG --> NBG[Number Board Game state engine]
     RUN[Number Board Game benchmark runner] --> AG
@@ -100,6 +101,14 @@ flowchart TD
 
 The simulation engines expose independent state creation, legal-action generation, cloning, action application, and terminal-state detection. Hypothetical actions do not mutate the active state. The browser controller uses the original Number Board Game agent modules; the generalized MCTS core supports the secondary research environment and was checked against the original implementation using selected seeded equivalence tests.
 
+### Browser experience and maintainability
+
+The original browser files retain responsibility for gameplay, profiles, onboarding and saved sessions. The later browser UX upgrade is organized into two dedicated files: `board-ux.js` manages interactive practice, player color preferences, match ownership, recent-move summaries and automatic forced Add Numbers actions during AI turns; `board-ux.css` contains their visual styling. Both are loaded by `index.html`, with the JavaScript loaded after the original application scripts.
+
+Matched numbers remain visible and unplayable until their row is cleared. Older matches are softly shaded in their owner's color, while the most recent match for each player has stronger shading. Ownership is associated with the existing removed-number history rows so it can follow row removal without changing numerical game states. Color preferences and a bounded cache of visual snapshots are kept in browser local storage. Older saved games without a matching visual snapshot use neutral shading; this cache is separate from the original persistence format and is not a profile-specific storage system.
+
+The practice boards are independent of the active game and its scores. Target Challenge retains its original onboarding and mechanics. The UX extension is a post-experiment browser enhancement, not a new research algorithm. The simulation engines, search agents, benchmark runners and archived experimental records remain unchanged. No installation script or temporary HTML backup is required in the tracked repository once the extension is installed.
+
 ### Repository structure
 
 ```text
@@ -108,7 +117,9 @@ NumberBoardGame/
 ├── game.js                        # Gameplay and controller integration
 ├── ai.js                          # Original AI-related browser code
 ├── target.js                      # Target Challenge
-├── onboarding.js                  # Tutorials and onboarding
+├── onboarding.js                  # Original tutorials and onboarding
+├── board-ux.js                    # Interactive practice, ownership, move summaries, AI turn support
+├── board-ux.css                   # Color palette and accessible visual hierarchy
 ├── persistence.js                 # Saved sessions
 ├── profiles.js                    # Profile data
 ├── profile-ui.js                  # Profile interface
@@ -380,13 +391,13 @@ The full dataset includes pilot and recovery files for transparency. Do not coun
 - Only two game environments were evaluated. Random rollouts, limited search budgets, and fixed reward policies constrain the conclusions.
 - Confidence intervals are unadjusted for multiple comparisons, and seeds are shared across budgets. Five Connect Four pilot seeds overlap the formal seed range; pilot records are excluded.
 - The original 500-simulation run completed, so the redundant 72-game recovery run was excluded. Some Connect Four metadata records the commit preceding the benchmark-source commit because the code was executed before being committed.
-- Retained-node counts do not directly measure peak memory consumption. Selected automated tests and manual browser testing do not establish exhaustive correctness.
+- Retained-node counts do not directly measure peak memory consumption. Selected automated tests and manual browser testing do not establish exhaustive correctness. The later UX enhancement has not been evaluated through a formal usability study; the softer ownership styling is a design choice, not an experimentally established improvement.
 
 Future work includes heuristic-guided rollouts, adaptive simulation budgets, learned value functions, memory-constrained reuse, seeded multi-level evaluation, additional standardized games, equal-time and fixed-opponent comparisons, and background browser execution using Web Workers.
 
 ## Contribution and references
 
-**Author:** Carmela Dangale. Individual CS 480 project. The pre-existing Number Board Game is prior work; the course contribution comprises the independent simulation architecture, advanced AI extensions, generalized MCTS, secondary benchmark, testing, experimental analysis, and documentation. The local visualization is a demonstration wrapper added after formal data collection and is not part of the measured experiments.
+**Author:** Carmela Dangale. Individual CS 480 project. The pre-existing Number Board Game is prior work; the course contribution comprises the independent simulation architecture, advanced AI extensions, generalized MCTS, secondary benchmark, testing, experimental analysis, and documentation. The browser UX extension and local visualization were added after formal data collection and are not part of the measured experiments.
 
 **Repository:** https://github.com/carmelad/NumberBoardGame  
 **Research branch:** https://github.com/carmelad/NumberBoardGame/tree/cs480-ai-upgrade  
